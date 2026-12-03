@@ -73,69 +73,97 @@
 <body>
 
 <h1>n0macros: Privacy Policy</h1>
-<p class="updated">Last updated: <strong>August 23, 2026</strong></p>
+<p class="updated">Last updated: <strong>December 3, 2026</strong></p>
 
-<p>n0macros is a free browser extension that helps you type faster in any input field: insert saved text snippets and templates, correct text typed in the wrong keyboard layout, fix wording with on-device AI, and auto-fill forms with saved or generated placeholder data.</p>
+<p>n0macros is a browser extension that helps you type faster in any input field: insert saved text snippets and templates, correct text typed in the wrong keyboard layout, fix wording with on-device AI, and fill forms with saved or generated placeholder data. It also offers two optional online features that you turn on yourself: a Google Drive backup and a hub for teams.</p>
 
-<p>This policy explains what data the extension handles, where it is stored, and what (if anything) leaves your device.</p>
+<p>This policy explains what data the extension handles, where it is stored, and when anything leaves your device. Without signing in to Google, n0macros does not send your macros, settings or form data to any server. Both online features are off until you turn them on. By turning on Google Drive backup or signing in to the hub you agree to the processing described in sections 3 and 4. n0macros is operated by an individual developer.</p>
 
-<h2>1. Data the extension stores</h2>
-<p>n0macros stores the following locally, in your browser (<code>chrome.storage.local</code>):</p>
+<p>Where the law requires a legal basis, we process your data on the basis of your consent (when you turn on a feature) and to provide the feature you ask for.</p>
+
+<h2>1. Data stored on your device</h2>
+<p>n0macros stores the following in your browser (<code>chrome.storage.local</code>):</p>
 <ul>
-  <li><strong>Text snippets and folders</strong> you create: the macros/templates themselves, their names, and how you've organized them.</li>
+  <li><strong>Text snippets and folders</strong> you create: the macros, their names, and how you organized them.</li>
   <li><strong>Settings</strong>: your preferences (appearance, hotkeys, language, feature toggles).</li>
-  <li><strong>Form-fill profiles</strong>: if you use the form-filling feature, the extension saves the field labels, CSS selectors, and the values you typed when recording a profile, so it can fill the same form again later. <strong>Password fields are never scanned, recorded, or filled.</strong></li>
+  <li><strong>Form-fill profiles</strong>: if you use form filling, the extension saves field labels, selectors and the values you entered while recording a profile, so it can fill the same form again. The extension is designed to skip password fields. Please do not record sensitive values such as payment card numbers.</li>
+  <li><strong>Workspaces</strong>: separate sets of macros and folders, including copies of team libraries you choose to install.</li>
 </ul>
-<p>None of this data leaves your device unless you explicitly turn on Google Drive backup (see section 2).</p>
+<p>This data stays on your device unless you turn on Google Drive backup (section 3) or use the hub (section 4). The hub does not store the content of your macros.</p>
 
-<h2>2. Google Drive backup (optional)</h2>
-<p>If you choose to sign in and enable backup, the extension writes the data described in section 1 to a hidden, app-specific folder in <strong>your own</strong> Google Drive, using the restricted <code>drive.appdata</code> scope. This scope:</p>
+<h2>2. How the extension works on web pages</h2>
+<p>To insert your snippets wherever you type, the extension runs on all websites and reads the text you type in editable fields locally in your browser, only to detect your shortcuts and hotkeys. It uses the clipboard to insert text when you trigger a macro. This information is processed on your device and is not transmitted by the extension. When you record a form-fill profile or use AI proofreading, the extension reads the fields or the text you select locally, for that feature only.</p>
+
+<h2>3. Google Drive backup (optional)</h2>
+<p>Signing in with Google gives the extension access to its own private app-data folder in <strong>your</strong> Google Drive (the <code>drive.appdata</code> scope). Nothing is written there until you turn on backup or press Backup. Then the extension writes the categories you selected (macros, folders, settings, form-fill profiles) to that folder. This scope:</p>
 <ul>
-  <li>Only gives the extension access to a private folder it creates for itself.</li>
-  <li>Does <strong>not</strong> give the extension access to any other file in your Drive.</li>
-  <li>Cannot be seen or opened by you (or anyone else) directly in the regular Google Drive interface; it exists solely as a backup channel for this extension.</li>
+  <li>gives the extension access only to a private folder created for itself;</li>
+  <li>does <strong>not</strong> give access to any other file in your Drive;</li>
+  <li>is not visible in the regular Google Drive interface.</li>
 </ul>
-<p>Your Google sign-in token is held only in memory for the current session and is never stored permanently or sent anywhere other than Google's own servers to perform the backup/restore action you requested.</p>
-<p>If you never enable this feature, no data ever leaves your browser.</p>
+<p>The Google access token is used to perform the backup or restore you request and, if you use the hub, to sign you in to it. Backups stay in your Drive until you delete them (section 5).</p>
+<p>If you use team libraries in the hub, the extension also asks for the <code>drive.file</code> scope. It gives access only to the library files the extension creates and to the files you choose yourself in Google's file picker when you install a library. It does <strong>not</strong> give access to your other files in Drive.</p>
 
-<h2>3. AI text correction (on-device, experimental)</h2>
-<p>The text-proofreading feature uses Chrome's <strong>built-in, on-device AI model</strong> (Gemini Nano, via the Chrome Prompt API). When you use it:</p>
+<h2>4. n0macros Hub: account and teams (optional)</h2>
+<p>The hub lets you sign in with your Google account, create or join teams, and share macro libraries with team members. If you never sign in, this section does not apply.</p>
+<p><strong>What the hub stores:</strong></p>
 <ul>
-  <li>The text you select is processed <strong>locally on your own computer</strong>.</li>
-  <li>It is never sent anywhere by n0macros itself: the extension makes no network request when using this feature. (You can verify this yourself: the extension's code contains no <code>fetch</code> or network calls in this module.)</li>
+  <li>Your <strong>display name</strong>, <strong>e-mail address</strong> and <strong>profile photo link</strong> from your Google account, and the account record kept by Firebase Authentication (identifier and sign-in times).</li>
+  <li>The <strong>teams</strong> you belong to and your <strong>role</strong> (member, admin, owner).</li>
+  <li>For teams you create or join: the team name, optional department and description, the member list with display names, invitations, join requests, and metadata about published libraries (name, revision, size, number of macros, and the Google Drive file identifier).</li>
 </ul>
-<p>How Chrome's built-in AI model itself operates internally is part of the browser platform, not this extension. We can only speak to what our own code does.</p>
+<p>Cloud Firestore data is stored in the europe-central2 (Warsaw) region. Firebase Authentication is a global Google service.</p>
+<p><strong>What the hub does not store:</strong> the content of your macros, folders, form-fill profiles or settings; your Google Drive files; or passwords.</p>
+<p><strong>Who sees what:</strong> team members see your display name. Only the admins and the owner of a team can see your e-mail address, and only for that team. Users outside your teams cannot see your profile, except that a person holding an invitation code can see the team name, department and the inviter's display name before joining. We access hub data only for security, to give you support you ask for, or to comply with the law.</p>
+<p><strong>Shared libraries:</strong> a library file stays in the author's own Google Drive, and the author shares access to it with team members by e-mail address. Members see the author's Google account as the owner of the file. Copies that members install stay with them even if a library is later revoked. Library content is visible to the members you share it with. Display names, team names, descriptions and libraries are visible to other members, so please do not put sensitive information in them.</p>
+<p><strong>Sign-in:</strong> sign-in uses Google OAuth with the permissions shown on the Google consent screen: your name, e-mail address and profile photo, the Drive app-data folder, and, for team libraries, the <code>drive.file</code> scope described in section 3. Hub sign-in tokens are kept in browser session storage (it is cleared when the browser restarts) and are removed when you sign out.</p>
+<p><strong>Local cache:</strong> after you sign out, the extension keeps a cache of hub data on your device (your teams, library records, counters and feature flags) until you use "Delete hub account".</p>
+<p><strong>Background checks:</strong> if you belong to teams, the extension may check every few hours whether new versions of the libraries exist (one read per team). You can turn this off in the Teams tab.</p>
+<p><strong>Retention and security:</strong> hub data is kept until you delete your hub account. Data is transmitted over encrypted connections (HTTPS).</p>
+<p><strong>Hosting:</strong> hub data is hosted by Google (Firebase Authentication and Cloud Firestore) under Google's terms.</p>
 
-<h2>4. Data we generate, but do not collect</h2>
-<p>The form-filling feature can optionally insert synthetic placeholder data (e.g. <code>{{faker.name}}</code>, <code>{{faker.email}}</code>, <code>{{faker.iban}}</code>) for testing purposes. This data is:</p>
+<h2>5. Deleting your data</h2>
 <ul>
-  <li><strong>Randomly generated</strong> on your device: it does not belong to, or describe, any real person.</li>
-  <li>Never stored beyond the moment it's inserted into a field.</li>
-  <li>Not sent anywhere.</li>
+  <li><strong>Hub:</strong> the "Delete hub account" button removes your hub profile, your hub sign-in account, your membership in teams, and the libraries and invitations you created. Optionally it also deletes library files you published from your Google Drive. If you own a team, you first choose for each such team: hand it over to another member or delete it. Teams you only belong to continue to exist without you. Your macros, settings and Drive backups are not affected.</li>
+  <li><strong>Drive backup:</strong> you can delete it with the "Delete hidden app data" option in Google Drive's "Manage apps" settings, or revoke the extension's access in your Google Account.</li>
+  <li><strong>On your device:</strong> the "Delete all data" button in the settings erases your macros, folders, form-fill profiles and all workspaces except the empty personal one (including installed copies of team libraries); it keeps your settings, your Google Drive backups and your hub sign-in. Removing the extension erases all local data.</li>
 </ul>
+<p>Residual copies in Google's systems are removed according to Google's own retention schedules.</p>
 
-<h2>5. What we don't do</h2>
+<h2>6. AI text correction (on-device, experimental)</h2>
+<p>The proofreading feature uses Chrome's <strong>built-in, on-device AI model</strong> (Gemini Nano, via the Chrome Prompt API). The text you select is processed by the browser on your computer. n0macros does not send the selected text to its own servers or to any third party. How Chrome's built-in model works internally is part of the browser, not this extension.</p>
+
+<h2>7. Generated placeholder data</h2>
+<p>Form filling can insert synthetic placeholder data (for example <code>{{faker.name}}</code>, <code>{{faker.email}}</code>, <code>{{faker.iban}}</code>). It is randomly generated on your device, does not describe any real person, is not stored beyond insertion into a field, and n0macros does not send it anywhere.</p>
+
+<h2>8. How we use data</h2>
 <ul>
-  <li>We do not sell your data.</li>
-  <li>We do not share your data with third parties.</li>
-  <li>We do not use your data for advertising.</li>
-  <li>We do not track your browsing activity.</li>
-  <li>The extension does not include any analytics, telemetry, or tracking code of any kind.</li>
+  <li>We use your data only to provide the features described in this policy.</li>
+  <li>We do not sell your personal data.</li>
+  <li>We do not share your personal data with third parties, except Google (Google Drive and Firebase) and, within teams you join, other team members as described in section 4.</li>
+  <li>We do not collect or transmit your browsing history or the content of the pages you visit.</li>
+  <li>We may disclose data where required by law or to protect security.</li>
 </ul>
 
-<h2>6. Children's privacy</h2>
-<p>n0macros is not directed at children under 13, and we do not knowingly collect data from children under 13.</p>
+<h2>9. Your rights</h2>
+<p>Depending on where you live (for example the EU/EEA or the UK), you may have rights over your personal data, including access, correction, deletion, restriction, portability and objection. Your macros, settings and backups are on your device or in your own Google account, where you control them directly. You can change your display name in the extension (Account tab) and delete your hub data with "Delete hub account". For other requests, e-mail the address in the Contact section. You may also complain to your local data-protection authority.</p>
 
-<h2>7. Changes to this policy</h2>
-<p>If this policy changes (for example, if a future version adds a new feature that touches user data), this page will be updated, and the "Last updated" date above will reflect the change.</p>
+<h2>10. Google API Services</h2>
+<p>The use of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Google services you use are also governed by Google's own terms and privacy policy.</p>
 
-<h2>8. Contact</h2>
+<h2>11. Children's privacy</h2>
+<p>n0macros is not directed at children under 16, and we do not ask for or verify your age. We do not knowingly collect personal data from children under 16. If you are a parent or guardian and believe a child has signed in to the hub, contact us at the address in the Contact section and we will delete the data.</p>
+
+<h2>12. Changes to this policy</h2>
+<p>We may update this policy. The date above shows the latest version. If we start using your data for a new purpose, we will update this page and ask for your consent where the law requires it.</p>
+
+<h2>13. Contact</h2>
 <div class="contact">
-  <p style="margin:0;">Questions about this policy or the extension's data practices can be sent to:<br>
+  <p style="margin:0;">Questions about this policy or the extension's data practices:<br>
   <strong><a href="mailto:netwenber@gmail.com">netwenber@gmail.com</a></strong></p>
 </div>
 
-<p class="footnote">This policy describes the free, publicly distributed version of n0macros. Separate corporate/white-label editions of this extension, distributed privately to a specific organization, are each governed by their own privacy policy that applies only to that internal deployment.</p>
+<p class="footnote">This policy applies to the n0macros extension published in the Chrome Web Store.</p>
 
 </body>
 </html>
